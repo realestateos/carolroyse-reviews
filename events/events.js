@@ -127,6 +127,7 @@ async function sendRsvp(e,p){
   const data={source:"CarolRoyseReviews.com/Events",page:location.pathname,event:e.title,eventDate:e.date,eventTime:fmtTime(e.start),
     firstName:p.firstName,lastName:p.lastName,email:p.email,phone:p.phone,guests:p.guests,
     friend:p.friend||null,waitlist:!!p.waitlist,chainedFrom:p.chainedFrom||null,
+    textConsent:!!p.textConsent,consentText:p.consentText||"",
     submittedAt:new Date().toISOString(),
     tags:["Event RSVP",e.title].concat(p.waitlist?["Event Waitlist"]:[]).concat(p.chainedFrom?["Multi-Event RSVP"]:[])};
   try{ if(RSVP_ENDPOINT) await fetch(RSVP_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)}); }catch(_){}
@@ -162,7 +163,9 @@ function bindForm(){
     const person={firstName:f.firstName.value.trim(),lastName:f.lastName.value.trim(),email:f.email.value.trim(),phone:f.phone.value.trim()};
     const friend=f.friendName.value.trim()||f.friendPhone.value.trim()?{name:f.friendName.value.trim(),phone:f.friendPhone.value.trim()}:null;
     const waitlist=isFull(current);
-    await sendRsvp(current,{...person,guests:f.guests.value,friend,waitlist});
+    const textConsent=f.textConsent?f.textConsent.checked:false;
+    const consentText=textConsent?'I agree to receive texts from Carol Royse Team about my real estate inquiry, appointments, home listings, market updates and events. Message frequency varies and message and data rates may apply. Reply HELP for more information or STOP to opt-out. Consent is not required to buy or sell a home. See our Privacy Policy.':'';
+    await sendRsvp(current,{...person,guests:f.guests.value,friend,waitlist,textConsent,consentText});
     const nxt=nextEventAfter(current);
     document.getElementById("mBody").innerHTML=`<div class="success"><div class="check">✓</div>
       <h3 style="margin:0 0 6px;color:var(--navy-deep)">${waitlist?`You're on the waitlist, ${esc(person.firstName)}!`:`You're on the list, ${esc(person.firstName)}!`}</h3>
