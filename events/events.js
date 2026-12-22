@@ -169,7 +169,7 @@ function bindForm(){
     const nxt=nextEventAfter(current);
     document.getElementById("mBody").innerHTML=`<div class="success"><div class="check">✓</div>
       <h3 style="margin:0 0 6px;color:var(--navy-deep)">${waitlist?`You're on the waitlist, ${esc(person.firstName)}!`:`You're on the list, ${esc(person.firstName)}!`}</h3>
-      <p class="meta" style="margin:0 0 18px">${waitlist?"We'll call you the moment a spot opens.":"We'll text you a confirmation and a reminder before the event."}${friend&&friend.name?` We saved a spot for ${esc(friend.name)} too.`:""}</p>
+      <p class="meta" style="margin:0 0 18px">${waitlist?"We'll call you the moment a spot opens.":(textConsent?"We'll text you a confirmation and a reminder before the event.":"You're all set. We'll see you there!")}${friend&&friend.name?` We saved a spot for ${esc(friend.name)} too.`:""}</p>
       <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
       <button class="btn btn-ghost" id="addCal">Add to calendar</button>
       <button class="btn ${nxt?"btn-ghost":"btn-gold"}" id="done">Done</button></div>
